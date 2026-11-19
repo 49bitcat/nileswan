@@ -17,7 +17,7 @@ You're also going to need a *menu program*. This is the first program launched b
 * **[swanshell](https://docs.asie.pl/swanshell/user/installation)** - the official main menu program.
 
 {{< hint type=caution >}}
-The boot loader doesn't support loading arbitrary programs. Do not use this functionality as an autoboot method; you will be disappointed.
+Do not rename arbitrary .ws/.wsc files to MENU.WS in order to auto-boot them on cartridge start up - this is not supported.
 {{< /hint >}}
 
 With a menu program installed, you should be able to turn on your console with the nileswan cartridge inserted. Enjoy!
