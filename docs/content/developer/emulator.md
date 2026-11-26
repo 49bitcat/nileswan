@@ -3,16 +3,19 @@ title: 'Device emulator'
 weight: 5
 ---
 
-In addition to physical hardware, a device emulator can be used for testing nileswan software. There are two options available:
+In addition to physical hardware, a device emulator can be used for testing nileswan software.
 
-- [nileswan-medem](https://github.com/49bitcat/nileswan-medem/releases), a fork of the [Mednafen](https://mednafen.github.io/) emulator.
-- [nileswan-mesem](https://github.com/49bitcat/nileswan-mesem/releases), a fork of the [MesenCE](https://github.com/nesdev-org/MesenCE/) emulator. More capable and accurate, but currently experimental.
+The main advantage of the device emulator is that it allows much more rapid test cycles. In addition, stepping and breakpoint functionality is provided for debugging.
+The primary disadvantage is that the emulator only implements a limited subset of both the console and the cartridge's functionality.
+
+## Emulators
+
+The reocmmended choice is [nileswan-mesem](https://github.com/49bitcat/nileswan-mesem/releases), a fork of the [MesenCE](https://github.com/nesdev-org/MesenCE/) emulator. It features extensive deubgging capabilities.
+
+A different option is [nileswan-medem](https://github.com/49bitcat/nileswan-medem/releases), a fork of the [Mednafen](https://mednafen.github.io/) emulator; however, it is no longer actively updated.
+The main reason to use it is that, unlike -mesem as of writing, it features UART and USB serial port emulation.
 
 These forks are maintained by us, so please do not ask the original/upstream developers questions about it.
-
-The main advantage of the device emulator is that it allows much more rapid test cycles on a development computer. In addition,
-stepping and breakpoint functionality is provided for debugging. The main disadvantage is that the emulator only implements
-a limited subset of both the console and the cartridge's functionality.
 
 ## Installation
 
