@@ -3,42 +3,55 @@ title: 'Troubleshooting'
 weight: 40
 ---
 
-This page lists various nileswan issues that may be encountered, as well as solutions.
+This page lists issues with nileswan which may be encountered, as well as potential solutions.
 
-## Startup problems
+## Console startup issues
 
-### Console does not turn on with cartridge inserted
+### Console does not turn on
 
-If no other cartridges work, this implies a fault with the console; fixing your console is outside the scope of this documentation.
+First, please try to check if the console works with a different cartridge. If not, this would imply a fault with the console itself.
 
-If other cartridges work, the nileswan cartridge's contacts may be dirty. Clean up any dirt or grime on the contacts, then try re-inserting the cartridge.
+If the issue is specific to your nileswan, the most common cause is dirty cartridge contacts. Clean up any dirt or grime on the contacts, then try re-inserting the cartridge.
 
-Another option, particularly for original "mono" WS consoles, is that the capacitors have aged to a point where voltage ramps up too slowly for the nileswan cartridge to initialize.
-If the console turns on unreliably, or the cartridge otherwise works fine on "color" units, this may be the reason. In this situation (and in general!), it is recommend to replace the console's capacitors.
+Another potential cause is voltage ramp-up problems: especially on original "mono" WS consoles, is that the capacitors have aged to a point where voltage ramps up too slowly for the nileswan cartridge to initialize. If the same cartridge works fine on other consoles, this could be one of the reasons. In this situation, it is recommend to replace the console's capacitors.
 
 {{< hint type=caution >}}
 If you own a batch 1 nileswan, making a full *reflash* firmware update to version 1.2.0 or newer should help alleviate the problem.
 {{< /hint >}}
 
-Another option is that the factory FPGA core data may be corrupt. This is a brick scenario which cannot be recovered in software; as such, you will need to use an external SPI flashing device to resolve it.
+If the cartridge works on no console, the SPI chip data - particularly the factory FPGA bit stream - may be corrupt. This is a brick scenario which cannot be recovered in software; as such, you will need to use an external SPI chip flasher to resolve it.
 
-Finally, there may be a hardware fault with the cartridge itself.
+Failing all that, there may be an unknown hardware fault with the cartridge itself.
 
-### Console displays a blank screen after finishing the splash screen sequence
+### Console keeps restarting / turning off
 
-This issue typically points to SPI flash data corruption.
+If your console is "IPS-modded", please note that this modification increases power draw by up to 4-7 times over stock. This already stresses the power delivery circuit of the console, and combined with a power draw spike (caused by microcontroller or file system initialization), in rare and extreme cases, can lead to a brown-out. In this case, we recommend trying to mitigate the spike by using the console with a lower IPS display brightness, by trying a different storage card, or a combination of the two.
 
-The factory FPGA and IPL data may be intact. If so, follow the [Recovery -> Fixing corrupt update data](recovery#fixing-corrupt-update-data) guide, then install the latest firmware update.
+## Boot loader issues
 
-If this alone does not help, the factory FPGA core data itself may be corrupt. In this case, software recovery cannot be guaranteed; as such, you will need to use an external SPI flashing device to resolve it.
+If the console started successfully, it should display the following screen for a little while as the menu software is loaded from the file system:
 
-## IPL problems
+![](/docs/nileswan/img/ipl1_boot.png)
 
-The initial program loader, or IPL, is responsible for loading an user-provided menu program from the removable storage card. In the case of an error, the screen turns black and an error message is displayed, like so:
+### The above screen is not displayed at all / A blank or unrecognizable screen is shown
+
+This issue typically points to SPI chip data corruption.
+
+The factory FPGA and IPL data on the SPI chip may be intact. If so, follow the [Recovery -> Fixing corrupt update data](recovery#fixing-corrupt-update-data) guide, then install the latest firmware update.
+
+If this alone does not help, the factory data is most likely corrupt. In this case, software recovery cannot be guaranteed; as such, you will need to use an external SPI chip flasher to resolve it.
+
+### Console turns off / reboots before finishing the loading process
+
+See "Console keeps restarting / turning off" above for more information.
+
+### Display turns black with white text / An error is displayed
+
+In the case of an error, the screen turns black and an error message is displayed, like so:
 
 ![](/docs/nileswan/img/ipl1_error.png)
 
-Here are some common error messages. Note that an error may also point to a software bug, which may need to be reported to the developers.
+Here is a list of common error messages:
 
 **Pin contact error**
 
@@ -65,11 +78,10 @@ nileswan does not currently support exFAT file systems or GPT partition tables. 
 
 The menu file (`/NILESWAN/MENU.WS`) was not found on the cartridge.
 
-## Other problems
+## Other issues
 
 ### Persistent data (save data, date/time, ...) corruption
 
 This issue implies the SRAM and/or MCU are not receiving power.
 
 Make sure a battery is inserted and that the battery holds charge. If that does not resolve the issue, it may point to a software bug or hardware fault.
-
