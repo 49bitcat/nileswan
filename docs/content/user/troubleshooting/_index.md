@@ -27,7 +27,7 @@ Failing all that, there may be an unknown hardware fault with the cartridge itse
 
 There are multiple known kits available for sale, which replace the original console display through a new backlit screen ("IPS screen mod"). Please note that this modification increases power draw by up to 4-7 times over stock. Besides the lower battery life, this is not a problem, assuming the battery can handle the increased load.
 
-One particular kit is known to tap into the power regulator of the console instead of directly attaching to the battery. This already stresses the power delivery circuit of the console, and combined with a power draw spike (caused by microcontroller or file system initialization), in rare and extreme cases, can lead to a brown-out. In this case, we recommend trying to mitigate the spike by using the console with a lower IPS display brightness, by trying a different storage card, or a combination of the two. Different batteries may also help.
+One particular kit design is known to tap into the power regulator of the console instead of directly attaching to the battery. This puts particular stress onto the power delivery circuit of the console, and combined with a power draw spike (caused by microcontroller or file system initialization), in rare and extreme cases, can lead to a brown-out. In this case, we recommend trying to mitigate the spike by using the console with a lower IPS display brightness, by trying a different storage card, or a combination of the two. Different batteries may also help.
 
 ## Boot loader issues
 
